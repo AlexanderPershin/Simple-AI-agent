@@ -63,8 +63,8 @@ if __name__ == "__main__":
     restore_history(FNAME)
 
     while True:
-        print("Ask AI 🧠: ")
-        question = input()
+        print()
+        question = input("You 💬: ")
         match question:
             case "":
                 print("Your question is empty!")
@@ -76,6 +76,6 @@ if __name__ == "__main__":
                 print("Bye! 👋")
                 break
             case _:
-                print(ask(question))
+                print("AI  🧠:", ask(question))
                 save_history(FNAME)
         print("—" * 15)
