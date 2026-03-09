@@ -6,7 +6,10 @@ client = OpenAI(
     api_key="ollama",
 )
 
-MESSAGES = [{"role": "system", "content": "Ты помощник по Python."}]
+
+MESSAGES = DEFAULT_MESSAGES = [
+    {"role": "system", "content": "You are — a python tutor"}
+]
 FNAME = "dialog.json"
 
 
@@ -18,7 +21,7 @@ def ask(question, t=0.7):
             model="gpt-oss:latest", temperature=t, input=MESSAGES
         )
     except Exception as e:
-        print("Ошибка при обращении к API:", e)
+        print("Error calling API:", e)
         return ""
 
     reply = response.output_text
@@ -51,7 +54,7 @@ def restore_history(fname):
 def clear_history(fname):
     print("Clearing history…")
     global MESSAGES
-    MESSAGES = [{"role": "system", "content": "Ты помощник по Python."}]
+    MESSAGES = DEFAULT_MESSAGES
 
     save_history(fname)
 
